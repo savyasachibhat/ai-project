@@ -68,11 +68,14 @@ cd "ai projects"
 git clone https://github.com/<your-github-username>/knowledge-agent.git 01-knowledge-agent
 git clone https://github.com/<your-github-username>/inventory-ai.git 02-inventory-ai
 
-# 02-inventory-ai was cloned as a fresh repo, not copied with `cp -r` from the backend
-# portfolio's 02-inventory-api folder - so there's no inherited-remote risk here the way
-# there was with the cloud portfolio's first project. If you ever copy a project folder
-# directly (preserving .git) instead of cloning fresh, check `git remote -v` before any
-# push - see ROADMAP.md's Strategy section for the full story of why that matters.
+# 02-inventory-ai was actually built by copying 02-inventory-api/backend with `cp -r`
+# (to keep its git history), NOT cloned fresh - same approach as the cloud portfolio's
+# first project, and the same risk: that copy also carried over the original
+# `inventory-api` remote. It's already been removed (`git remote remove origin`,
+# confirmed empty) so a push can't silently land on the backend portfolio's repo - but
+# that also means `git clone` above won't actually work until you create a new
+# `inventory-ai` GitHub repo and push this folder to it for the first time yourself.
+# Check `git remote -v` here before your first push, regardless.
 ```
 
 **`01-knowledge-agent/` and `02-inventory-ai/` are each their own independent git repository** — same separation as the cloud portfolio's two project folders. Commands run from the `ai projects` root never touch them; `cd` into each one for its own `git add`/`commit`/`push`.
