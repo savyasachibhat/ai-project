@@ -1,0 +1,10 @@
+# 01-knowledge-agent/ and 02-inventory-ai/ are each their own independent git repository -
+# deliberately not part of this repo's history. See ROADMAP.md's Strategy section and
+# SETUP-GUIDE.md section 4.
+/01-knowledge-agent/
+/02-inventory-ai/
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.vscode/
