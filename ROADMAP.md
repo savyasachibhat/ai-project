@@ -40,6 +40,12 @@ Build order: 1 → 5 straight through on `01-knowledge-agent/`, then 6 on the se
 - **README per milestone** explaining the concept, the actual API calls/services involved (named, not just "some AI stuff"), and architecture decisions — same bar as every prior project.
 - **Verify before asserting, especially here.** This portfolio leans on the Anthropic API skill's grounded reference for exact Claude SDK syntax and pricing, but Semantic Kernel's Anthropic support specifically is unverified — treat any claim about it as a hypothesis to test at Milestone 3, not a fact.
 
+## Where this stands
+
+**Revision — Milestone 1 is already built and verified on this machine**, despite this being a corporate, SentinelOne-locked-down machine with no funded Anthropic API key yet. NuGet restores (`dotnet add package Anthropic`) are plain package installs, not MSI-style installers, so they weren't blocked the way Docker/Terraform were in the cloud portfolio — all three Milestone 1 endpoints (`/api/chat`, `/api/chat/stream`, `/api/support-ticket`) are coded, compile cleanly, and were confirmed to reach `api.anthropic.com/v1/messages` and get back a real, structured `401 authentication_error` — i.e. everything works except the part that genuinely needs a funded key. See `01-knowledge-agent/README.md` for the full status and one real gotcha found along the way: the installed Anthropic .NET SDK's actual message-building API (`new UserMessageParam { Content = ... }`, implicit conversion into a read-only `MessageParam` union) differs from the flat `Role`/`Content`-settable shape shown in the SDK's own reference docs — worth rechecking against the installed package version rather than assuming the docs match, if this comes up again at a later milestone.
+
+Milestones 2 onward, and any live (non-401) response from Claude, still need the Anthropic Console account + funded key from `SETUP-GUIDE.md` — that part is still pending.
+
 ## Recruiter-facing output
 
 Unlike the cloud portfolio (which tears resources down after each session), this portfolio's apps can stay runnable indefinitely at near-zero idle cost — there's no standing Azure resource draining a budget, just an API key that only costs money when a request is actually made. So the resume-facing artifact here can go back to the backend/frontend pattern: a live demo (gate it behind a simple API key or a "load demo credits" message if you don't want strangers spending your Anthropic credit) plus the README per milestone, rather than the cloud portfolio's screenshot-and-architecture-writeup compromise.
