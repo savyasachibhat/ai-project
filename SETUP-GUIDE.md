@@ -38,7 +38,7 @@ dotnet --version          # should start with 10.
 5. **Do not put this key in any file that gets committed.** Store it with .NET's user-secrets tool instead (per-project, never written to the repo):
 
    ```powershell
-   cd 01-knowledge-agent\src\KnowledgeAgent.Api   # once that project exists
+   cd 01-knowledge-agent\src\KnowledgeAgent.Api
    dotnet user-secrets init
    dotnet user-secrets set "Anthropic:ApiKey" "sk-ant-..."
    ```
@@ -60,6 +60,8 @@ Claude doesn't have its own embeddings endpoint — Voyage AI is Anthropic's rec
    ```
 
 ## 4. Clone the repos (once they exist and are pushed)
+
+**As of this writing, none of the three GitHub repos below exist yet** — `ai-projects`, `knowledge-agent`, and `inventory-ai` are all just local commits on the machine this was planned on, with no remote. Milestone 1's code (`01-knowledge-agent`) and Milestone 6's reuse step (`02-inventory-ai`) are both already built and committed there — this step doesn't need to wait until you're home; the repos can be created on GitHub and pushed from whichever machine the code is already sitting on. Check `01-knowledge-agent/README.md` and `02-inventory-ai/backend/README.md` for exactly what's already done before assuming you need to rebuild anything from scratch here.
 
 ```powershell
 cd C:\Users\<you>
