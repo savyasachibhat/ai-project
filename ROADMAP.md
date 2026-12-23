@@ -32,6 +32,12 @@ This portfolio is structured the same way the cloud portfolio was: **not 8 indep
 
 Build order: 1 → 5 straight through on `01-knowledge-agent/`, then 6 on the separately-reused `02-inventory-ai/`, then 7 layered onto both once they exist, then 8 whenever time allows.
 
+## Addition: `04-llm-provider-playground/` (not one of the original 8 topics)
+
+A genuine scope addition, not part of the original milestone list — added because the goal shifted from "demonstrate Claude specifically" to also wanting **hands-on experience with multiple LLM providers** for learning's sake. Rather than building 2-3 disconnected throwaway folders (one per provider), it's one project with a common `ILlmChatProvider` interface and one implementation class per provider — chat + streaming, same shape Milestone 1 already covers for Claude, just repeated across providers to see what's actually provider-specific versus universal.
+
+**Order, free providers first**: Groq → Gemini → Anthropic (last, once the funded key exists — reusing the same patterns already proven in `01-knowledge-agent`). See `04-llm-provider-playground/README.md` for full status.
+
 ## Standing instructions (carried over from the other three portfolios, still apply)
 
 - **Use Indian names for demo/seed data** — the eval harness's test questions, the RAG app's seed documents, and anything reused from `02-inventory-api` should follow this.
@@ -53,13 +59,16 @@ Despite this being a corporate, SentinelOne-locked-down machine with no funded A
 | 7 | **Early slice done** — two pieces that Milestone 1 exposed a need for, both verified live (not just compiled): clean `ProblemDetails` error responses instead of raw 500 stack traces (confirmed: a real 401 now comes back as a clean JSON body), and a rate limiter on every paid endpoint (confirmed: exactly 19 requests through, then 429 from the 20th). Token tracking, prompt caching, and model fallback are still pending — they make more sense once 3–6 exist. |
 | 8 | **Done and fully verified — the one milestone with no asterisks.** `03-demand-forecast/` needs no external API at all. Caught a real bug by actually checking the output (R² came back at -1.69 billion from unnormalized features; fixed with `NormalizeMinMax`, now ~0.85), then verified the model learned the right *relationships* (price down → demand up, festive season → demand up, category-level volume differences) via both manual checks and 4 automated tests. |
 
-**GitHub repos**: the user created and pushed `ai-knowledge-agent` (for `01-knowledge-agent`) and `ai-inventory` (for `02-inventory-ai`) partway through this session — both are confirmed in sync with their remotes. **`03-demand-forecast` and the `ai projects` planning repo itself still have no GitHub repo** — local commits only.
+**`04-llm-provider-playground/` (Groq)** — done and verified live, including a real network call, not just a compile check. This is the first genuinely successful (non-error) LLM response anywhere in this portfolio: real chat answers, real streaming, a system-prompt-driven persona test, and one integration test that calls the real API and passes. Voyage AI's key is also set up and ready for Milestone 3 whenever that starts.
+
+**GitHub repos**: the user created and pushed `ai-knowledge-agent` (for `01-knowledge-agent`) and `ai-inventory` (for `02-inventory-ai`) partway through this session — both are confirmed in sync with their remotes. **`03-demand-forecast`, `04-llm-provider-playground`, and the `ai projects` planning repo itself still have no GitHub repo** — local commits only.
 
 ### Pending
 
-1. **Create + push 2 more GitHub repos**: `03-demand-forecast` and the `ai projects` planning repo itself. Same process as the two already done — can happen from this machine, doesn't need to wait until home.
-2. **Anthropic Console account + funded API key** (and Voyage AI's key, once Milestone 3 starts) — not set up yet. `SETUP-GUIDE.md` section 2–3. This blocks all remaining verification work on Milestones 2–7.
-3. **Milestones 3, 4, 5 haven't been started** — and Milestone 6's actual AI features (beyond the reuse/scaffolding step) haven't either.
+1. **Create + push 3 more GitHub repos**: `03-demand-forecast`, `04-llm-provider-playground`, and the `ai projects` planning repo itself. Same process as the two already done — can happen from this machine, doesn't need to wait until home.
+2. **Anthropic Console account + funded API key** — not set up yet. `SETUP-GUIDE.md` section 2. This blocks all remaining verification work on Milestones 2, 7 (full), and the Anthropic provider in `04-llm-provider-playground`.
+3. **Milestones 3, 4, 5 haven't been started** — and Milestone 6's actual AI features (beyond the reuse/scaffolding step) haven't either. Voyage AI's key is ready, so Milestone 3 can start without waiting on Anthropic.
+4. **`04-llm-provider-playground`'s Gemini provider hasn't been built yet** — needs a free Gemini API key (no card).
 
 ## Recruiter-facing output
 
