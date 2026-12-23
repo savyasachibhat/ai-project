@@ -59,28 +59,28 @@ Claude doesn't have its own embeddings endpoint — Voyage AI is Anthropic's rec
    dotnet user-secrets set "VoyageAi:ApiKey" "pa-..."
    ```
 
-## 4. Clone the repos (once they exist and are pushed)
+## 4. Clone the repos
 
-**As of this writing, none of the three GitHub repos below exist yet** — `ai-projects`, `knowledge-agent`, and `inventory-ai` are all just local commits on the machine this was planned on, with no remote. Milestone 1's code (`01-knowledge-agent`) and Milestone 6's reuse step (`02-inventory-ai`) are both already built and committed there — this step doesn't need to wait until you're home; the repos can be created on GitHub and pushed from whichever machine the code is already sitting on. Check `01-knowledge-agent/README.md` and `02-inventory-ai/backend/README.md` for exactly what's already done before assuming you need to rebuild anything from scratch here.
+Two of the three project repos were created and pushed by the user partway through building this portfolio — `01-knowledge-agent` → **`ai-knowledge-agent`**, `02-inventory-ai` → **`ai-inventory`**. Both are confirmed in sync (nothing ahead/behind). **`03-demand-forecast` and the `ai projects` planning repo itself still have no GitHub repo** — those two still need one created on GitHub and pushed before the clone commands for them below will work.
 
 ```powershell
 cd C:\Users\<you>
 git clone https://github.com/<your-github-username>/ai-projects.git "ai projects"
 cd "ai projects"
-git clone https://github.com/<your-github-username>/knowledge-agent.git 01-knowledge-agent
-git clone https://github.com/<your-github-username>/inventory-ai.git 02-inventory-ai
+git clone https://github.com/savyasachibhat/ai-knowledge-agent.git 01-knowledge-agent
+git clone https://github.com/savyasachibhat/ai-inventory.git 02-inventory-ai
+git clone https://github.com/<your-github-username>/<whatever-you-name-it>.git 03-demand-forecast
 
-# 02-inventory-ai was actually built by copying 02-inventory-api/backend with `cp -r`
-# (to keep its git history), NOT cloned fresh - same approach as the cloud portfolio's
-# first project, and the same risk: that copy also carried over the original
-# `inventory-api` remote. It's already been removed (`git remote remove origin`,
-# confirmed empty) so a push can't silently land on the backend portfolio's repo - but
-# that also means `git clone` above won't actually work until you create a new
-# `inventory-ai` GitHub repo and push this folder to it for the first time yourself.
-# Check `git remote -v` here before your first push, regardless.
+# 02-inventory-ai was built by copying 02-inventory-api/backend with `cp -r` (to keep its
+# git history), NOT cloned fresh - same approach as the cloud portfolio's first project,
+# and the same risk: that copy also carried over the original `inventory-api` remote. It
+# was removed (`git remote remove origin`, confirmed empty) before the first commit, so
+# the push that created ai-inventory couldn't have landed on the backend portfolio's repo.
+# Check `git remote -v` before any push, regardless, if you ever copy a project folder
+# again instead of cloning it fresh.
 ```
 
-**`01-knowledge-agent/` and `02-inventory-ai/` are each their own independent git repository** — same separation as the cloud portfolio's two project folders. Commands run from the `ai projects` root never touch them; `cd` into each one for its own `git add`/`commit`/`push`.
+**`01-knowledge-agent/`, `02-inventory-ai/`, and `03-demand-forecast/` are each their own independent git repository** — same separation as the cloud portfolio's project folders. Commands run from the `ai projects` root never touch them; `cd` into each one for its own `git add`/`commit`/`push`.
 
 ## 5. Sanity-check Milestone 1 actually runs, before building anything new
 
@@ -92,9 +92,13 @@ dotnet run
 
 Hit the chat endpoint once (curl, or the Swagger/OpenAPI page `dotnet run` prints a URL for) with a trivial prompt and confirm you get a real Claude response back, not an auth error. If it fails, check the user-secrets key is actually set (`dotnet user-secrets list`) before assuming the code is broken.
 
+### Optional: Milestone 8 needs no key at all
+
+If you want a quick win before dealing with API keys, `03-demand-forecast` is fully self-contained — no account, no key, just `dotnet run`. `dotnet test` from its `tests/DemandForecast.Tests` folder runs 4 tests in a few seconds and should all pass with no setup.
+
 ## 6. You're ready for Milestone 2 onward
 
-At this point: tools installed, both API keys stored via user-secrets (never in a file), both repos cloned, Milestone 1 confirmed working end-to-end against the real API. Check `01-knowledge-agent/README.md`'s status section for which milestones already made it into the clone, and `ROADMAP.md`'s milestone table for what's next.
+At this point: tools installed, API keys stored via user-secrets (never in a file), repos cloned, Milestone 1 confirmed working end-to-end against the real API. Check `01-knowledge-agent/README.md`'s status section for which milestones already made it into the clone, and `ROADMAP.md`'s milestone table for what's next.
 
 ## If something's blocked
 
